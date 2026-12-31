@@ -25,6 +25,7 @@ fn os_tags_and_catalog_cover_all_locales() {
         ("ru_RU", Locale::Ru, "Готово"),
         ("de_DE", Locale::De, "Bereit"),
         ("tr_TR", Locale::Tr, "Hazır"),
+        ("vi_VN.UTF-8", Locale::Vi, "Sẵn sàng"),
     ] {
         let catalog = I18nCatalog::from_tag(tag);
         assert_eq!(catalog.locale, locale);
@@ -143,7 +144,7 @@ kind='whisper'
         assert_eq!(app.status.as_ref().unwrap().session.pause_cause, None);
         assert_eq!(fs::read_to_string(&path).unwrap(), saved);
     }
-    assert_eq!(open().settings.locale, Locale::Tr);
+    assert_eq!(open().settings.locale, Locale::Vi);
 }
 
 #[test]
@@ -221,6 +222,7 @@ fn shaped_prompts_resize_and_wrap_without_losing_text() {
             Locale::Ru,
             Locale::De,
             Locale::Tr,
+            Locale::Vi,
         ] {
             let label = I18nCatalog::new(locale).text(MsgKey::ModeGuide);
             assert!(

@@ -338,11 +338,11 @@ fn terminal_matrix() {
             }
         }
     }
-    assert_eq!(counts, [108; 3]);
-    assert_eq!(breakpoints, [72; 3]);
+    assert_eq!(counts, [120; 3]);
+    assert_eq!(breakpoints, [80; 3]);
     assert_eq!(
         counts.iter().sum::<usize>() + breakpoints.iter().sum::<usize>(),
-        540
+        600
     );
 }
 
@@ -408,7 +408,7 @@ fn live_supervision_discloses_hud_availability_and_acknowledged_frame_sharing_in
     };
     assert_eq!(
         Locale::ALL.map(Locale::tag),
-        ["en", "zh-CN", "ja", "ko", "es", "pt-BR", "ru", "de", "tr"]
+        ["en", "zh-CN", "ja", "ko", "es", "pt-BR", "ru", "de", "tr", "vi"]
     );
     let (_dir, _path, mut app) = fixture("");
     for locale in Locale::ALL {
@@ -1164,7 +1164,7 @@ fn wizard_presets_and_custom_round_trip_without_secrets() {
         w.locale = Locale::En;
         if preset == Preset::Skip {
             w.handle(End);
-            assert_eq!(w.locale, Locale::Tr);
+            assert_eq!(w.locale, Locale::Vi);
         }
         w.presets = vec![preset.clone()];
         w.handle(Enter);
